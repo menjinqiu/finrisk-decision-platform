@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: finrisk-postgres
+    environment:
+      POSTGRES_DB: finrisk
+      POSTGRES_USER: finrisk
+      POSTGRES_PASSWORD: finrisk
+    ports:
+      - "5432:5432"
+    volumes:
+      - finrisk-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finrisk -d finrisk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  finrisk-postgres-data:
