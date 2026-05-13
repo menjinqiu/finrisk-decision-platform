@@ -1,0 +1,2 @@
+-- Initial schema placeholder for FinRisk Decision Platform.
+-- Domain tables will be introduced with focused migrations as modules are implemented.
